@@ -1,6 +1,3 @@
-Here is the complete new HTML code for your CampusCart website. Copy everything from <!DOCTYPE html> to the final </html> and use it to replace the old code in your GitHub index.html file.
-
-This version removes Federal University Lokoja branding and includes the Buyer/Seller marketplace preview, seller payment receipt selection, business profile, product listings, search, and comments.
 
 <!DOCTYPE html>
 <html lang="en">
@@ -56,205 +53,444 @@ footer{text-align:center;border-top:1px solid var(--border);padding:25px 18px;co
 footer p{font-size:.88rem}
 #comments{margin-top:15px}
 .comment{background:#11111a;border-radius:10px;padding:10px;margin-top:8px}
-@media(max-width:560px){header{padding:13px 15px}.logo{font-size:1.1rem}main{padding:16px 12px 40px}.hero{padding:30px 8px 20px}}
+@media(max-width:560px){
+header{padding:13px 15px}
+.logo{font-size:1.1rem}
+main{padding:16px 12px 40px}
+.hero{padding:30px 8px 20px}
+}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">CampusCart <span>🛍️</span></div>
   <button type="button" id="openAccount">Join CampusCart</button>
 </header>
+
 <main>
+
 <section class="hero">
   <div class="eyebrow">Independent marketplace</div>
   <h1>Your finds.<br><span>Your marketplace.</span></h1>
   <p>CampusCart is an independent online marketplace connecting buyers and sellers. Discover products, explore businesses, connect with vendors and shop conveniently in one place.</p>
+
   <div class="role-grid" style="max-width:650px;margin:25px auto">
     <button class="role-card" type="button" data-role="seller">
-      <div class="symbol">🏪</div><h3>I'm a Seller</h3><p>Set up your business and showcase your products.</p>
+      <div class="symbol">🏪</div>
+      <h3>I'm a Seller</h3>
+      <p>Set up your business and showcase your products.</p>
     </button>
+
     <button class="role-card" type="button" data-role="buyer">
-      <div class="symbol">🛒</div><h3>I'm a Buyer</h3><p>Explore products and connect with vendors.</p>
+      <div class="symbol">🛒</div>
+      <h3>I'm a Buyer</h3>
+      <p>Explore products and connect with vendors.</p>
     </button>
   </div>
+
+  <button type="button" class="secondary" id="openSellerDashboard">Seller Dashboard (preview)</button>
 </section>
+
 <section id="registration" class="section panel hidden">
-  <div class="section-head"><h2 id="registrationTitle">Create an account</h2><button class="secondary" type="button" id="closeRegistration">Close</button></div>
+  <div class="section-head">
+    <h2 id="registrationTitle">Create an account</h2>
+    <button class="secondary" type="button" id="closeRegistration">Close</button>
+  </div>
+
   <div class="notice">This is a website preview. Account details entered here are not sent to a server or saved as a real account. A secure backend must be connected before launch.</div>
+
   <form id="registrationForm">
     <input type="hidden" id="role" value="buyer">
+
     <div class="form-grid">
-      <label>Full name *<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
-      <label>Email or phone *<input name="contact" required maxlength="120" placeholder="A contact method"></label>
-      <label>Location *<input name="location" required maxlength="120" placeholder="Town / area"></label>
-      <label>Student matric number (optional, only if verification is needed)<input name="matric" maxlength="60" placeholder="Avoid entering unnecessary personal data"></label>
+      <label>Full name *
+        <input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name">
+      </label>
+
+      <label>Email or phone *
+        <input name="contact" required maxlength="120" placeholder="A contact method">
+      </label>
+
+      <label>Location *
+        <input name="location" required maxlength="120" placeholder="Town / area">
+      </label>
+
+      <label>Student matric number (optional, only if verification is needed)
+        <input name="matric" maxlength="60" placeholder="Avoid entering unnecessary personal data">
+      </label>
     </div>
+
     <p class="small">We have left out bank account number and gender because they are not needed for basic registration. Payment should be handled through a secure, verified process.</p>
-    <button type="submit">Continue</button><p id="registrationStatus" class="status" aria-live="polite"></p>
+
+    <button type="submit">Continue</button>
+    <p id="registrationStatus" class="status" aria-live="polite"></p>
   </form>
 </section>
+
 <section id="sellerPayment" class="section panel hidden">
   <h2>Seller advertising setup</h2>
   <p>Seller listing fee preview: <span class="price">₦2,500</span></p>
-  <div class="notice warning"><strong>Payment details are not configured.</strong><br>Before accepting payments, the site owner must add verified payment instructions through a secure admin/backend setup. Do not send money to placeholder details.</div>
+
+  <div class="notice warning">
+    <strong>Payment details are not configured.</strong><br>
+    Before accepting payments, the site owner must add verified payment instructions through a secure admin/backend setup. Do not send money to placeholder details.
+  </div>
+
   <form id="receiptForm">
-    <label>Upload payment receipt (preview only)<input type="file" id="receipt" accept="image/*,.pdf" required></label>
+    <label>Upload payment receipt (preview only)
+      <input type="file" id="receipt" accept="image/*,.pdf" required>
+    </label>
+
     <p class="small">This preview does not upload the receipt or verify payment. Receipt uploads should be stored privately on a secure backend.</p>
-    <button type="submit">Submit receipt for review (demo)</button><p id="receiptStatus" class="status" aria-live="polite"></p>
+
+    <button type="submit">Submit receipt for review (demo)</button>
+    <p id="receiptStatus" class="status" aria-live="polite"></p>
   </form>
+
   <div class="divider"></div>
+
   <h3>Business profile preview</h3>
+
   <form id="businessForm">
     <div class="form-grid">
-      <label>Business name *<input id="businessName" required maxlength="100" placeholder="Your shop / business name"></label>
-      <label>Business category *<select id="businessCategory" required><option value="">Choose category</option><option>Fashion</option><option>Food</option><option>Beauty</option><option>Electronics</option><option>Handmade / Crafts</option><option>Services</option><option>Other</option></select></label>
+      <label>Business name *
+        <input id="businessName" required maxlength="100" placeholder="Your shop / business name">
+      </label>
+
+      <label>Business category *
+        <select id="businessCategory" required>
+          <option value="">Choose category</option>
+          <option>Fashion</option>
+          <option>Food</option>
+          <option>Beauty</option>
+          <option>Electronics</option>
+          <option>Handmade / Crafts</option>
+          <option>Services</option>
+          <option>Other</option>
+        </select>
+      </label>
     </div>
-    <label>Business description<textarea id="businessDescription" maxlength="500" placeholder="Describe what your business offers"></textarea></label>
-    <button type="submit">Preview business profile</button><p id="businessStatus" class="status" aria-live="polite"></p>
+
+    <label>Business description
+      <textarea id="businessDescription" maxlength="500" placeholder="Describe what your business offers"></textarea>
+    </label>
+
+    <button type="submit">Preview business profile</button>
+    <p id="businessStatus" class="status" aria-live="polite"></p>
   </form>
 </section>
+
 <section id="sellerDashboard" class="section panel hidden">
-  <div class="section-head"><h2>Seller dashboard preview</h2><span class="small">Demo only</span></div>
+  <div class="section-head">
+    <h2>Seller dashboard preview</h2>
+    <span class="small">Demo only</span>
+  </div>
+
   <form id="productForm">
     <h3>Add a product</h3>
+
     <div class="form-grid">
-      <label>Product name *<input id="newProductName" required maxlength="100" placeholder="Product name"></label>
-      <label>Price in ₦ *<input id="newProductPrice" required type="number" min="1" step="1" placeholder="Price"></label>
-      <label>Category *<select id="newProductCategory" required><option value="">Choose category</option><option>Fashion</option><option>Food</option><option>Beauty</option><option>Electronics</option><option>Handmade / Crafts</option><option>Services</option><option>Other</option></select></label>
+      <label>Product name *
+        <input id="newProductName" required maxlength="100" placeholder="Product name">
+      </label>
+
+      <label>Price in ₦ *
+        <input id="newProductPrice" required type="number" min="1" step="1" placeholder="Price">
+      </label>
+
+      <label>Category *
+        <select id="newProductCategory" required>
+          <option value="">Choose category</option>
+          <option>Fashion</option>
+          <option>Food</option>
+          <option>Beauty</option>
+          <option>Electronics</option>
+          <option>Handmade / Crafts</option>
+          <option>Services</option>
+          <option>Other</option>
+        </select>
+      </label>
     </div>
-    <label>Product description<textarea id="newProductDescription" maxlength="500" placeholder="Product details"></textarea></label>
-    <button type="submit">Add product to preview</button><p id="productStatus" class="status" aria-live="polite"></p>
+
+    <label>Product description
+      <textarea id="newProductDescription" maxlength="500" placeholder="Product details"></textarea>
+    </label>
+
+    <button type="submit">Add product to preview</button>
+    <p id="productStatus" class="status" aria-live="polite"></p>
   </form>
 </section>
+
 <section class="section" id="marketplace">
   <div class="section-head">
-    <div><h2>Marketplace</h2><p>Sample items shown for layout preview.</p></div>
+    <div>
+      <h2>Marketplace</h2>
+      <p>Sample items shown for layout preview.</p>
+    </div>
+
     <input class="searchbar" id="search" placeholder="Search products or categories..." aria-label="Search products">
   </div>
+
   <div class="products" id="products">
+
     <article class="product-card" data-name="Fashion clothes accessories">
-      <div class="product-icon">👗</div><h3>Fashion</h3><p>Clothes and accessories</p><p class="price">Sample price: ₦8,500</p>
-      <div class="product-actions"><button type="button" class="orderBtn" data-item="Fashion">Ask seller</button><button type="button" class="secondary commentBtn" data-item="Fashion">Comments</button></div>
+      <div class="product-icon">👗</div>
+      <h3>Fashion</h3>
+      <p>Clothes and accessories</p>
+      <p class="price">Sample price: ₦8,500</p>
+      <div class="product-actions">
+        <button type="button" class="orderBtn" data-item="Fashion">Ask seller</button>
+        <button type="button" class="secondary commentBtn" data-item="Fashion">Comments</button>
+      </div>
     </article>
+
     <article class="product-card" data-name="Food meals snacks">
-      <div class="product-icon">🍲</div><h3>Food</h3><p>Meals and snacks</p><p class="price">Sample price: ₦2,000</p>
-      <div class="product-actions"><button type="button" class="orderBtn" data-item="Food">Ask seller</button><button type="button" class="secondary commentBtn" data-item="Food">Comments</button></div>
+      <div class="product-icon">🍲</div>
+      <h3>Food</h3>
+      <p>Meals and snacks</p>
+      <p class="price">Sample price: ₦2,000</p>
+      <div class="product-actions">
+        <button type="button" class="orderBtn" data-item="Food">Ask seller</button>
+        <button type="button" class="secondary commentBtn" data-item="Food">Comments</button>
+      </div>
     </article>
+
     <article class="product-card" data-name="Services student services">
-      <div class="product-icon">🧰</div><h3>Services</h3><p>Services offered by vendors</p><p class="price">Sample price: ₦1,500</p>
-      <div class="product-actions"><button type="button" class="orderBtn" data-item="Services">Ask seller</button><button type="button" class="secondary commentBtn" data-item="Services">Comments</button></div>
+      <div class="product-icon">🧰</div>
+      <h3>Services</h3>
+      <p>Services offered by vendors</p>
+      <p class="price">Sample price: ₦1,500</p>
+      <div class="product-actions">
+        <button type="button" class="orderBtn" data-item="Services">Ask seller</button>
+        <button type="button" class="secondary commentBtn" data-item="Services">Comments</button>
+      </div>
     </article>
+
     <article class="product-card" data-name="Electronics gadgets accessories">
-      <div class="product-icon">🎧</div><h3>Electronics</h3><p>Gadgets and accessories</p><p class="price">Sample price: ₦15,000</p>
-      <div class="product-actions"><button type="button" class="orderBtn" data-item="Electronics">Ask seller</button><button type="button" class="secondary commentBtn" data-item="Electronics">Comments</button></div>
+      <div class="product-icon">🎧</div>
+      <h3>Electronics</h3>
+      <p>Gadgets and accessories</p>
+      <p class="price">Sample price: ₦15,000</p>
+      <div class="product-actions">
+        <button type="button" class="orderBtn" data-item="Electronics">Ask seller</button>
+        <button type="button" class="secondary commentBtn" data-item="Electronics">Comments</button>
+      </div>
     </article>
+
   </div>
+
   <div id="comments" class="panel hidden">
-    <div class="section-head"><h3 id="commentsTitle">Comments</h3><button type="button" class="secondary" id="closeComments">Close</button></div>
-    <form id="commentForm"><label>Write a sample comment<textarea id="commentText" required maxlength="300" placeholder="Add a comment in this preview"></textarea></label><button type="submit">Add comment</button></form>
+    <div class="section-head">
+      <h3 id="commentsTitle">Comments</h3>
+      <button type="button" class="secondary" id="closeComments">Close</button>
+    </div>
+
+    <form id="commentForm">
+      <label>Write a sample comment
+        <textarea id="commentText" required maxlength="300" placeholder="Add a comment in this preview"></textarea>
+      </label>
+      <button type="submit">Add comment</button>
+    </form>
+
     <div id="commentList"></div>
     <p class="small">Comments are only kept temporarily in this browser preview. Real public comments need account controls and moderation.</p>
   </div>
 </section>
-<div class="notice" style="margin-top:28px"><strong>Launch note:</strong> This file is a front-end demonstration. Real registration/login, seller approval, private receipt uploads, database-backed products, real orders, comments, and payment verification require a secure backend. Do not use this preview to collect sensitive information or accept payments.</div>
+
+<div class="notice" style="margin-top:28px">
+  <strong>Launch note:</strong> This file is a front-end demonstration. Real registration/login, seller approval, private receipt uploads, database-backed products, real orders, comments, and payment verification require a secure backend. Do not use this preview to collect sensitive information or accept payments.
+</div>
+
 </main>
+
 <footer>
   <p><strong>CampusCart © 2026</strong></p>
   <p>An independent marketplace for buyers and sellers.</p>
 </footer>
+
 <script>
 const registration = document.getElementById('registration');
 const sellerPayment = document.getElementById('sellerPayment');
 const sellerDashboard = document.getElementById('sellerDashboard');
+
 let chosenRole = 'buyer';
 let activeCommentItem = '';
+
 function showRegistration(role){
   chosenRole = role;
   document.getElementById('role').value = role;
-  document.getElementById('registrationTitle').textContent = role === 'seller' ? 'Seller registration' : 'Buyer registration';
+
+  document.getElementById('registrationTitle').textContent =
+    role === 'seller' ? 'Seller registration' : 'Buyer registration';
+
   registration.classList.remove('hidden');
   sellerPayment.classList.add('hidden');
   sellerDashboard.classList.add('hidden');
+
   registration.scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.querySelectorAll('[data-role]').forEach(btn => btn.addEventListener('click', () => showRegistration(btn.dataset.role)));
+
+document.querySelectorAll('[data-role]').forEach(btn =>
+  btn.addEventListener('click', () => showRegistration(btn.dataset.role))
+);
+
 document.getElementById('openAccount').addEventListener('click', () => showRegistration('buyer'));
-document.getElementById('closeRegistration').addEventListener('click', () => registration.classList.add('hidden'));
+
+document.getElementById('openSellerDashboard').addEventListener('click', () => {
+  registration.classList.add('hidden');
+  sellerPayment.classList.add('hidden');
+  sellerDashboard.classList.remove('hidden');
+
+  sellerDashboard.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+document.getElementById('closeRegistration').addEventListener('click', () =>
+  registration.classList.add('hidden')
+);
+
 document.getElementById('registrationForm').addEventListener('submit', event => {
   event.preventDefault();
+
   const name = event.target.elements.name.value.trim();
-  document.getElementById('registrationStatus').textContent = `Preview only: ${name}, your ${chosenRole} registration form is complete. No account was created.`;
+
+  document.getElementById('registrationStatus').textContent =
+    `Preview only: ${name}, your ${chosenRole} registration form is complete. No account was created.`;
+
   if(chosenRole === 'seller'){
     sellerPayment.classList.remove('hidden');
     sellerPayment.scrollIntoView({behavior:'smooth',block:'start'});
   } else {
-    document.getElementById('registrationStatus').textContent += ' Browse sample listings below.';
+    document.getElementById('registrationStatus').textContent +=
+      ' Browse sample listings below.';
+
     document.getElementById('marketplace').scrollIntoView({behavior:'smooth',block:'start'});
   }
 });
+
 document.getElementById('receiptForm').addEventListener('submit', event => {
   event.preventDefault();
+
   const file = document.getElementById('receipt').files[0];
-  document.getElementById('receiptStatus').textContent = file ? `Preview selected: ${file.name}. It has not been uploaded or verified.` : 'Please choose a receipt file.';
+
+  document.getElementById('receiptStatus').textContent = file
+    ? `Preview selected: ${file.name}. It has not been uploaded or verified.`
+    : 'Please choose a receipt file.';
+
   sellerDashboard.classList.remove('hidden');
   sellerDashboard.scrollIntoView({behavior:'smooth',block:'start'});
 });
+
 document.getElementById('businessForm').addEventListener('submit', event => {
   event.preventDefault();
-  document.getElementById('businessStatus').textContent = `Business profile preview: ${document.getElementById('businessName').value} (${document.getElementById('businessCategory').value}). Not saved to a server.`;
+
+  document.getElementById('businessStatus').textContent =
+    `Business profile preview: ${document.getElementById('businessName').value} (${document.getElementById('businessCategory').value}). Not saved to a server.`;
 });
+
 document.getElementById('productForm').addEventListener('submit', event => {
   event.preventDefault();
+
   const name = document.getElementById('newProductName').value.trim();
   const price = Number(document.getElementById('newProductPrice').value);
   const category = document.getElementById('newProductCategory').value;
   const desc = document.getElementById('newProductDescription').value.trim();
+
   if(!name || price < 1 || !category) return;
+
   const card = document.createElement('article');
   card.className = 'product-card';
   card.dataset.name = `${name} ${category} ${desc}`.toLowerCase();
-  const icon = document.createElement('div'); icon.className='product-icon'; icon.textContent='🛍️';
-  const title = document.createElement('h3'); title.textContent=name;
-  const description = document.createElement('p'); description.textContent=desc || category;
-  const priceLine = document.createElement('p'); priceLine.className='price'; priceLine.textContent=`₦${price.toLocaleString('en-NG')}`;
-  const actions = document.createElement('div'); actions.className='product-actions';
-  const ask = document.createElement('button'); ask.type='button'; ask.className='orderBtn'; ask.dataset.item=name; ask.textContent='Ask seller';
-  const comments = document.createElement('button'); comments.type='button'; comments.className='secondary commentBtn'; comments.dataset.item=name; comments.textContent='Comments';
-  actions.append(ask,comments); card.append(icon,title,description,priceLine,actions);
+
+  const icon = document.createElement('div');
+  icon.className = 'product-icon';
+  icon.textContent = '🛍️';
+
+  const title = document.createElement('h3');
+  title.textContent = name;
+
+  const description = document.createElement('p');
+  description.textContent = desc || category;
+
+  const priceLine = document.createElement('p');
+  priceLine.className = 'price';
+  priceLine.textContent = `₦${price.toLocaleString('en-NG')}`;
+
+  const actions = document.createElement('div');
+  actions.className = 'product-actions';
+
+  const ask = document.createElement('button');
+  ask.type = 'button';
+  ask.className = 'orderBtn';
+  ask.dataset.item = name;
+  ask.textContent = 'Ask seller';
+
+  const comments = document.createElement('button');
+  comments.type = 'button';
+  comments.className = 'secondary commentBtn';
+  comments.dataset.item = name;
+  comments.textContent = 'Comments';
+
+  actions.append(ask, comments);
+  card.append(icon, title, description, priceLine, actions);
+
   document.getElementById('products').prepend(card);
-  document.getElementById('productStatus').textContent=`${name} added to this browser preview.`;
+
+  document.getElementById('productStatus').textContent =
+    `${name} added to this browser preview.`;
+
   event.target.reset();
 });
+
 document.getElementById('search').addEventListener('input', event => {
   const query = event.target.value.toLowerCase().trim();
+
   document.querySelectorAll('#products .product-card').forEach(card => {
-    card.classList.toggle('hidden', !card.dataset.name.toLowerCase().includes(query));
+    card.classList.toggle('hidden',
+      !card.dataset.name.toLowerCase().includes(query)
+    );
   });
 });
+
 document.getElementById('products').addEventListener('click', event => {
   const order = event.target.closest('.orderBtn');
   const comment = event.target.closest('.commentBtn');
+
   if(order){
     alert(`“${order.dataset.item}” is a sample listing. Real seller contact and ordering will be enabled after the backend is connected.`);
   }
+
   if(comment){
     activeCommentItem = comment.dataset.item;
-    document.getElementById('commentsTitle').textContent=`Comments: ${activeCommentItem}`;
+
+    document.getElementById('commentsTitle').textContent =
+      `Comments: ${activeCommentItem}`;
+
     document.getElementById('comments').classList.remove('hidden');
     document.getElementById('commentList').replaceChildren();
+
     document.getElementById('comments').scrollIntoView({behavior:'smooth',block:'start'});
   }
 });
-document.getElementById('closeComments').addEventListener('click',()=>document.getElementById('comments').classList.add('hidden'));
-document.getElementById('commentForm').addEventListener('submit',event=>{
+
+document.getElementById('closeComments').addEventListener('click', () =>
+  document.getElementById('comments').classList.add('hidden')
+);
+
+document.getElementById('commentForm').addEventListener('submit', event => {
   event.preventDefault();
-  const value=document.getElementById('commentText').value.trim();
-  if(!value)return;
-  const entry=document.createElement('div');entry.className='comment';
-  entry.textContent=value;
+
+  const value = document.getElementById('commentText').value.trim();
+  if(!value) return;
+
+  const entry = document.createElement('div');
+  entry.className = 'comment';
+  entry.textContent = value;
+
   document.getElementById('commentList').append(entry);
-  document.getElementById('commentText').value='';
+  document.getElementById('commentText').value = '';
 });
 </script>
+
 </body>
 </html>
